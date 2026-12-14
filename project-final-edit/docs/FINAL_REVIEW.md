@@ -19,7 +19,7 @@ npm run build
 Production assets are generated in `frontend/dist/`.
 
 ## Remaining setup before real-world use
-- Download and validate regionally relevant crop, disease, and yield datasets.
+- Download and validate regionally relevant crop and disease datasets.
 - Train the ML/DL scripts and place generated model artifacts in `backend/artifacts/`.
 - Set a unique random `SECRET_KEY`, HTTPS, and production database credentials.
 - Add production hardening such as rate limiting, password reset/email verification, and secure cookie-based token storage before public deployment.

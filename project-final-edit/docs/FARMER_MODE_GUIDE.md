@@ -32,11 +32,7 @@ Example request:
 ## Advanced Soil Report Mode
 Requires measured N, P, K, pH and climate readings. The existing Random Forest model expects those exact features. Do not substitute guessed or generic values. If a farmer has no soil report, direct them to a soil testing facility / Soil Health Card service rather than manufacturing values.
 
-## Weather lookup
-`GET /api/v1/location/lookup?name=<village-or-district>` uses Open-Meteo Geocoding to resolve a place to coordinates. The frontend then calls `GET /api/v1/weather` with the coordinates. If the location result is ambiguous, the user should choose/confirm the correct town or district; the current starter UI uses the first returned match.
-
 ## Safety and agronomy notes
 - Do not provide fertilizer dosage without suitable soil test and crop-specific recommendations.
 - Disease image output is screening only; refer uncertain/severe cases to an agricultural officer/KVK.
-- Yield estimates should only be displayed after training and validating on representative local historical data.
 - Keep Basic Farmer Mode and Advanced Soil Report Mode visibly distinct so users do not confuse rule-based suggestions with ML outputs.

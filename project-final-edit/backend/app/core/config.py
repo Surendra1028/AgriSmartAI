@@ -23,7 +23,7 @@ DISEASE_CLASSES_PATH = _resolve_path(os.getenv("DISEASE_CLASSES_PATH", "artifact
 FRUIT_DISEASE_MODEL_PATH = _resolve_path(os.getenv("FRUIT_DISEASE_MODEL_PATH", "artifacts/fruit_disease_model.tflite"))
 FRUIT_DISEASE_CLASSES_PATH = _resolve_path(os.getenv("FRUIT_DISEASE_CLASSES_PATH", "artifacts/fruit_disease_classes.json"))
 CROP_MODEL_PATH = _resolve_path(os.getenv("CROP_MODEL_PATH", "artifacts/crop_recommendation.joblib"))
-YIELD_MODEL_PATH = _resolve_path(os.getenv("YIELD_MODEL_PATH", "artifacts/yield_prediction.joblib"))
+FERTILIZER_MODEL_PATH = _resolve_path(os.getenv("FERTILIZER_MODEL_PATH", "artifacts/fertilizer_model.joblib"))
 
 # Use a unique, randomly generated SECRET_KEY before deployment.
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-this-secret-before-deployment")

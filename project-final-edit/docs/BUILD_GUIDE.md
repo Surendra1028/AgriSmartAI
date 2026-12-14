@@ -45,7 +45,6 @@ Create the database using `database/schema.sql`, then set `DATABASE_URL` in `bac
 ## 4. Optional model setup
 
 - Crop classification: put the dataset at `backend/data/crop_recommendation.csv`, then run `python -m app.ml.train_crop` from `backend`.
-- Yield regression: put the documented historical dataset at `backend/data/crop_yield.csv`, then run `python -m app.ml.train_yield` from `backend`.
 - Disease CNN: install `pip install -r requirements-ml.txt`; put PlantVillage class folders under `datasets/plantvillage` at the project root; from `backend`, run `python -m app.ml.train_disease --data-dir ../datasets/plantvillage`.
 
 The ZIP does not include licensed datasets or trained model artifacts. A model endpoint returns a setup-required response until its model has been trained. Do not present untrained modules as functioning AI predictions.
@@ -58,7 +57,7 @@ With the backend running, check `/health` and `/docs`. The test suite can be run
 pytest -q
 ```
 
-Weather and geocoding require internet access. Frontend package installation/build also requires npm registry access unless dependencies are already cached.
+Frontend package installation/build requires npm registry access unless dependencies are already cached.
 
 
 ## Authentication setup

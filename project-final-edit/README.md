@@ -1,9 +1,9 @@
 # Smart Agriculture AI Platform
 
-Full-stack educational project using React + Tailwind, FastAPI, Scikit-learn, TensorFlow/Keras, MySQL, Open-Meteo and Recharts.
+Full-stack educational project using React + Tailwind, FastAPI, Scikit-learn, TensorFlow/Keras, MySQL and Recharts.
 
 ## Important
-This ZIP contains runnable application code, API endpoints, database models, frontend screens, and model-training scripts. It does not contain trained disease/crop/yield models or licensed real-world datasets. Download datasets listed in `docs/DATASETS.md` and train models before presenting predictions as model results. The fertilizer module provides transparent basic nutrient observations, not fertilizer dosage. All outputs require local agricultural validation.
+This ZIP contains runnable application code, API endpoints, database models, frontend screens, and model-training scripts. It does not contain trained disease/crop models or licensed real-world datasets. Download datasets listed in `docs/DATASETS.md` and train models before presenting predictions as model results. The fertilizer module provides transparent basic nutrient observations, not fertilizer dosage. All outputs require local agricultural validation.
 
 
 ## Farmer accounts and privacy
@@ -60,15 +60,6 @@ Download/extract PlantVillage into class folders under `datasets/plantvillage`, 
 python -m app.ml.train_disease --data-dir ../datasets/plantvillage
 ```
 
-### Train yield model (optional)
-Prepare `backend/data/crop_yield.csv` with columns:
-`crop,area_hectares,rainfall_mm,average_temperature_c,fertilizer_kg_per_hectare,year,yield_tonnes_per_hectare`
-Then run from `backend`:
-```bash
-python -m app.ml.train_yield
-```
-The script saves the regression model and MAE/RMSE/R² metrics. Use documented real historical data and validate on later years/unseen regions.
-
 TensorFlow is an optional, relatively large dependency for disease detection. Install it separately when ready to train/run the CNN:
 ```bash
 pip install -r requirements-ml.txt
@@ -83,17 +74,14 @@ The crop recommendation screen now has two modes:
 - **Basic Farmer Mode:** asks for village/town/district, land size, season, irrigation source, and optional soil type/previous crop. It does not require NPK, pH, temperature, or humidity values. The backend returns broad, transparent rule-based crop options. This is a starter decision-support flow, **not a trained ML prediction** and not a district-specific agronomy guarantee.
 - **Advanced Soil Report Mode:** accepts the NPK, pH and climate readings required by the trained crop classifier. Use actual soil-lab/weather readings; do not invent values.
 
-The Weather page now accepts a village/town/district name. The backend resolves it using Open-Meteo Geocoding and fetches the forecast using the returned coordinates. A location lookup can return multiple matches; this starter UI uses the first match, so verify the displayed place/result before relying on it.
-
 New endpoints:
 - `POST /api/v1/recommend/basic`
-- `GET /api/v1/location/lookup?name=Nellore`
 
 Basic mode deliberately avoids showing a confidence score. Its crop options must be checked against current local agriculture department/KVK advisories, water availability, seed suitability, soil test and market conditions before sowing.
 
 ## Farmer language support (English / Telugu / Hindi)
 
-The frontend includes a language selector in the top header. Farmers can switch the interface and supported advisory text between English, Telugu, and Hindi without sending farm data to a translation service. Basic crop recommendation notes, next steps, limitations, fertilizer safety guidance, disease-screening disclaimers, and weather-based advisories have offline translations. Weather advice is generated from forecast thresholds and is intended as general decision support, not a crop-specific prescription. Unknown model class names or provider-generated text may remain in English until a translation is added to `frontend/src/i18n.js`.
+The frontend includes a language selector in the top header. Farmers can switch the interface and supported advisory text between English, Telugu, and Hindi without sending farm data to a translation service. Basic crop recommendation notes, next steps, limitations, fertilizer safety guidance, and disease-screening disclaimers have offline translations. Unknown model class names or provider-generated text may remain in English until a translation is added to `frontend/src/i18n.js`.
 
 To add or edit translations, update `frontend/src/i18n.js`. The language selection applies immediately to the current result/advisory display.
 
