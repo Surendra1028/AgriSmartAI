@@ -1,3 +1,0 @@
-# Optional dependency for MobileNetV2 disease training and inference.
-# Install only when you are ready to train/use the leaf-image model.
-tensorflow>=2.16,<2.20
