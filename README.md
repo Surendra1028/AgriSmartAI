@@ -32,7 +32,7 @@ The platform analyzes agricultural and environmental information to provide usef
 |---|---|
 | Programming Language | Python |
 | Frontend | React.js, Tailwind CSS |
-| Backend | FastAPI |
+| Backend | Django |
 | Machine Learning | Scikit-learn |
 | Deep Learning | TensorFlow, Keras |
 | CNN Architecture | MobileNetV2 |
