@@ -1,78 +1,123 @@
 # 🌱 AgriSmart AI – Smart Agriculture AI Platform
 
-An AI-powered Smart Agriculture Platform that combines Machine Learning and Deep Learning to provide intelligent farming solutions. AgriSmart AI helps farmers make better agricultural decisions through crop recommendations,plant disease detection, fertilizer guidance.
+**An AI-powered agriculture platform that helps farmers make smarter farming decisions using Machine Learning and Deep Learning.**
+
+AgriSmart AI is a full-stack web application designed to support farmers in crop selection, plant disease identification and fertilizer guidance. It combines Artificial Intelligence with a simple, farmer-friendly interface to make agricultural insights more accessible.
+
+---
 
 ## 🚀 Project Overview
 
-Agriculture plays an important role in our economy, but farmers often face challenges in selecting suitable crops, identifying plant diseases, and making effective farming decisions.
+Agriculture plays an important role in our daily lives, but farmers often face challenges such as selecting suitable crops, identifying plant diseases and understanding soil nutrient requirements.
 
-AgriSmart AI aims to address these challenges by integrating Artificial Intelligence technologies into a user-friendly web application.
+AgriSmart AI addresses these challenges through intelligent prediction systems powered by Machine Learning and Deep Learning.
 
-The platform analyzes agricultural and environmental information to provide useful insights and support smarter farming practices.
+The platform provides agricultural recommendations based on soil conditions, environmental parameters and plant images. It also includes a farmer-friendly mode for users who may not know technical soil parameters such as NPK and pH.
 
 ## ✨ Key Features
 
-### 🌾 1. Crop Recommendation
-- Recommends suitable crops based on soil and environmental conditions.
-- Uses parameters such as Nitrogen (N), Phosphorus (P), Potassium (K), temperature, humidity, pH, and rainfall.
-- Applies Machine Learning techniques to generate crop recommendations.
+### 🌾 1. AI-Based Crop Recommendation
+- Recommends suitable crops based on agricultural conditions.
+- Uses Nitrogen (N), Phosphorus (P), Potassium (K), temperature, humidity, soil pH and rainfall.
+- Implements Random Forest Classification.
+- Provides crop prediction results.
 
-### 🍃 3. Plant Disease Detection
-- Analyzes uploaded plant leaf images.
-- Uses Deep Learning and CNN-based image classification.
-- Uses the MobileNetV2 architecture for disease classification.
+### 🍃 2. Plant Disease Detection
+- Allows farmers to upload plant leaf images.
+- Identifies possible plant diseases using Deep Learning.
+- Uses a CNN-based approach with MobileNetV2 transfer learning.
+- Provides predicted disease classes and confidence information.
+- Includes leaf and fruit disease classification models.
 
-### 🧪 4. Fertilizer Guidance
-- Provides fertilizer-related suggestions based on agricultural input parameters.
-- Helps farmers make informed fertilizer decisions.
+### 🧪 3. Smart Fertilizer Guidance
+- Analyzes soil nutrient information.
+- Estimates crop-specific target NPK values.
+- Identifies possible nutrient deficiencies.
+- Uses Random Forest Regression and Classification.
+- Provides fertilizer-related guidance based on predicted nutrient requirements.
 
-## 🛠️ Technology Stack
+### 👨‍🌾 4. Farmer-Friendly Mode
+- Designed for farmers without technical agricultural knowledge.
+- Does not require farmers to manually enter all NPK and pH values.
+- Accepts simple information such as soil type, season, land condition and irrigation.
+- Uses predefined estimates to generate model inputs.
+
+### 📊 5. Farmer Dashboard
+- User-friendly dashboard.
+- Displays agricultural prediction results.
+- Provides access to previous prediction history.
+- Organizes different farming services in one platform.
+
+### 🔐 6. Authentication and Security
+- Farmer registration and login.
+- Password hashing.
+- JWT-based authentication.
+- User-specific prediction history.
+
+### 🌐 7. Multilingual Support
+- English
+- Telugu
+- Hindi
+
+---
+
+## 🛠️ Technologies Used
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
 | Frontend | React.js, Tailwind CSS |
-| Backend | Django |
+| Backend | Python, Django |
+| API | Django REST Framework |
+| Database | SQLite, MySQL configuration support |
 | Machine Learning | Scikit-learn |
+| ML Algorithms | Random Forest Classifier, Random Forest Regressor |
 | Deep Learning | TensorFlow, Keras |
 | CNN Architecture | MobileNetV2 |
-| Database | MySQL |
+| Image Processing | NumPy |
+| API Communication | Axios |
+| Model Serialization | Joblib |
+| Model Storage | Keras, TensorFlow Lite |
 
+---
 
-## ⚙️ System Architecture
-
-The application follows a frontend-backend architecture.
-
-1. **User Interface:** Users interact with the application through the React.js frontend.
-2. **API Communication:** The frontend sends requests to the FastAPI backend.
-3. **Data Processing:** The backend validates and processes user inputs.
-4. **ML/DL Prediction:** The relevant trained model processes the inputs and generates predictions.
-5. **Database:** MySQL manages application data.
-6. **Results:** Prediction results are returned to the frontend and displayed to users.
-
-## 🔄 Application Workflow
+## 🏗️ System Architecture
 
 ```text
-          User
-            |
-            v
-      React.js Frontend
-            |
-            v
-       FastAPI Backend
-            |
-            v
-     Input Preprocessing
-            |
-            v
-    Machine Learning /
-     Deep Learning
-            |
-            v
-      Prediction Results
-            |
-            v
-       React.js UI
+             FARMER / USER
+                   |
+                   v
+           REACT.JS FRONTEND
+                   |
+              AXIOS API
+                   |
+                   v
+          DJANGO REST FRAMEWORK
+                   |
+          INPUT VALIDATION
+                   |
+          +--------+--------+
+          |        |        |
+          v        v        v
+        CROP   FERTILIZER  DISEASE
+         ML       ML        DL
+          |        |        |
+          v        v        v
+       RANDOM   RANDOM    MOBILENETV2
+       FOREST   FOREST      CNN
+          |        |        |
+          +--------+--------+
+                   |
+                   v
+             PREDICTION
+                   |
+                   v
+               DATABASE
+                   |
+                   v
+             JSON RESPONSE
+                   |
+                   v
+             REACT DASHBOARD
 ```
 
 ## 📂 Project Structure
@@ -80,39 +125,61 @@ The application follows a frontend-backend architecture.
 ```text
 AgriSmartAI/
 │
-├── project-final-edit/
-│   ├── frontend/
-│   ├── backend/
-│   ├── models/
-│   ├── dataset/
-│   └── ...
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── FarmerPanels.jsx
+│   │   ├── api.js
+│   │   ├── i18n.js
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.js
 │
-├── README.md
-└── .gitignore
+├── backend/
+│   ├── manage.py
+│   ├── config/
+│   ├── apps/
+│   │   ├── accounts/
+│   │   ├── predictions/
+│   │   │   ├── ml/
+│   │   │   ├── services/
+│   │   │   ├── migrations/
+│   │   │   └── views.py
+│   │   └── core/
+│   ├── artifacts/
+│   ├── data/
+│   ├── database/
+│   ├── docs/
+│   ├── tests/
+│   └── requirements.txt
+│
+└── README.md
 ```
 
-*Note: Update the folder structure above to match your actual project directories.*
+## ⚙️ Installation and Setup
 
-## 💻 Installation and Setup
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.10 or above
+- Node.js and npm
+- Git
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Surendra1028/AgriSmartAI.git
-```
 
-### 2. Navigate to the Project
-
-```bash
 cd AgriSmartAI
 ```
 
-### 3. Backend Setup
+### 2. Backend Setup
 
-Navigate to the actual backend directory:
+Navigate to the backend directory:
 
 ```bash
-cd project-final-edit
+cd backend
 ```
 
 Create a virtual environment:
@@ -121,7 +188,7 @@ Create a virtual environment:
 python -m venv venv
 ```
 
-Activate the environment on Linux:
+Activate the environment on Ubuntu/Linux:
 
 ```bash
 source venv/bin/activate
@@ -133,15 +200,29 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start the FastAPI server using the appropriate application entry point:
+Configure the environment variables according to the provided environment example.
+
+Run database migrations:
 
 ```bash
-uvicorn main:app --reload
+python manage.py migrate
 ```
 
-### 4. Frontend Setup
+Start the Django development server:
 
-Navigate to the frontend directory:
+```bash
+python manage.py runserver
+```
+
+Backend URL:
+
+```text
+http://127.0.0.1:8000/
+```
+
+### 3. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
@@ -153,42 +234,142 @@ Install dependencies:
 npm install
 ```
 
-Start the development server:
+Start the React development server:
 
 ```bash
 npm run dev
 ```
 
-*Note: Adjust directory names, startup commands, and dependency instructions according to the actual project configuration.*
+Open the local URL displayed by Vite in your terminal.
 
-## 🎯 Project Objectives
+### 4. Machine Learning Models
 
-- Apply Artificial Intelligence to real-world agricultural challenges.
-- Help farmers identify suitable crops based on soil and climate conditions.
-- Support crop yield estimation using Machine Learning.
-- Identify plant diseases through Deep Learning.
-- Provide accessible, technology-driven agricultural guidance.
+The project includes separate training scripts for crop recommendation, fertilizer guidance and plant disease detection.
 
-## 🔮 Future Enhancements
+Train the models using the corresponding scripts and configured datasets.
 
-- Multilingual support for regional languages.
-- Integration of additional agricultural datasets.
-- Improved disease detection capabilities.
-- Personalized farming recommendations.
-- Mobile-friendly application experience.
+The generated model artifacts are stored in the backend artifacts directory and are loaded by the prediction services.
 
-## 👨‍💻 Developer
-
-**Surendra Naik Mude**
-
-- GitHub: https://github.com/Surendra1028
-
-## 📌 Project
-
-**AgriSmart AI – Smart Agriculture AI Platform**
-
-Developed using Python, Machine Learning, Deep Learning, FastAPI, React.js, and MySQL.
+**Note:** Ensure the required datasets and trained model artifacts are available before using the corresponding prediction modules.
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+## 🔗 Main API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/auth/register` | Farmer registration |
+| POST | `/api/v1/auth/login` | Farmer login |
+| GET | `/api/v1/auth/me` | Current user information |
+| POST | `/api/v1/predict/crop` | Crop recommendation |
+| POST | `/api/v1/predict/fertilizer` | Fertilizer guidance |
+| POST | `/api/v1/predict/disease` | Plant disease detection |
+| GET | `/api/v1/history` | Prediction history |
+| GET | `/api/v1/models/status` | Model availability |
+
+---
+
+## 🤖 Machine Learning Implementation
+
+### Crop Recommendation
+
+**Algorithm:** Random Forest Classifier
+
+**Input Features:**
+- Nitrogen
+- Phosphorus
+- Potassium
+- Temperature
+- Humidity
+- Soil pH
+- Rainfall
+
+**Model Configuration:**
+- 300 decision trees
+- 80:20 train-test split
+- Median imputation
+- Stratified splitting
+
+The recorded evaluation accuracy in the project metrics is approximately 98.86%.
+
+### Fertilizer Guidance
+
+**Algorithms:**
+- Random Forest Regressor
+- Random Forest Classifier
+
+The regression model estimates target NPK nutrient values, while the classification model evaluates crop suitability based on soil nutrient inputs.
+
+### Plant Disease Detection
+
+**Architecture:** CNN with MobileNetV2 transfer learning
+
+**Framework:** TensorFlow and Keras
+
+The model processes uploaded plant images and predicts the most likely disease category.
+
+---
+
+## 🔄 Application Workflow
+
+1. Farmer registers or logs into the application.
+2. Farmer selects an agricultural service.
+3. Farmer provides soil information or uploads a plant image.
+4. React sends the request to the Django REST API.
+5. Django validates the input.
+6. The appropriate trained ML/DL model processes the input.
+7. The prediction result is returned to Django.
+8. Prediction details are stored in the database.
+9. React displays the result on the dashboard.
+
+---
+
+## 🎯 Project Objectives
+
+- Apply Artificial Intelligence to real-world agricultural problems.
+- Help farmers make informed crop selection decisions.
+- Support early identification of possible plant diseases.
+- Provide nutrient-based fertilizer guidance.
+- Make agricultural technology accessible through a farmer-friendly interface.
+- Integrate Machine Learning and Deep Learning into a full-stack web application.
+
+## 🔮 Future Enhancements
+
+- Integration with real-time weather APIs.
+- Region-specific crop recommendation models.
+- Soil testing report integration.
+- Improved disease detection using diverse real-world field images.
+- Voice-based interaction for farmers.
+- More regional language support.
+- Agricultural expert-validated fertilizer recommendations.
+- Cloud deployment and scalability improvements.
+
+## ⚠️ Limitations
+
+- Model predictions depend on the quality and coverage of training datasets.
+- Farmer-friendly mode uses predefined estimates rather than actual soil measurements.
+- Disease predictions should be validated with agricultural expertise.
+- Fertilizer guidance is model-based and should not replace laboratory soil testing or expert recommendations.
+- Model performance may vary under different geographical and environmental conditions.
+
+## 👨‍💻 Developer
+
+**Surendra Naik**
+
+B.Tech – Computer Science and Engineering
+
+**Areas of Interest:** Artificial Intelligence, Machine Learning, Deep Learning and Full-Stack Development.
+
+- GitHub: [Surendra1028](https://github.com/Surendra1028)
+
+---
+
+## 📜 License
+
+This project is developed for educational and learning purposes. Add an appropriate open-source license before permitting reuse or redistribution.
+
+---
+
+⭐ **If you find this project interesting, consider giving it a star on GitHub!**
+
+**AgriSmart AI – Empowering Farmers with Artificial Intelligence.** 🌱
